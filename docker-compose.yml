@@ -1,0 +1,142 @@
+# Socle de soc-copilot. `make up` démarre les services par défaut ; `make tools` ajoute
+# pgAdmin et chromadb-admin. Les ports ne sont publiés que sur 127.0.0.1.
+name: soc-copilot
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER manquant (copier .env.example en .env)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB manquant dans .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    mem_limit: 256m
+
+  chromadb:
+    image: chromadb/chroma:1.5.9
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CHROMA_HOST_PORT:-8001}:8000"
+    volumes:
+      - chromadata:/data           # persist_path de la configuration par défaut de l'image
+    healthcheck:
+      # L'image n'a ni curl ni wget : requête HTTP en bash pur via /dev/tcp.
+      test:
+        - CMD
+        - bash
+        - -c
+        - "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /api/v2/heartbeat HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200 '"
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    mem_limit: 512m
+
+  backend:
+    build: ./backend
+    image: soc-copilot-backend:dev
+    restart: unless-stopped
+    # Variables explicites plutôt que tout le .env : le backend ne reçoit que ce qu'il utilise.
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ANONYMIZATION_SALT: ${ANONYMIZATION_SALT:-}
+      SOC_SETTINGS_FILE: /app/config/settings.yaml
+      CHROMA__HOST: chromadb
+      CHROMA__PORT: "8000"
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data:ro
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+    mem_limit: 1g
+
+  frontend:
+    build: ./frontend
+    image: soc-copilot-frontend:dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    mem_limit: 64m
+
+  # --- Outils d'administration : `make tools` (profil tools) ---
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    profiles: [tools]
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?PGADMIN_DEFAULT_PASSWORD manquant dans .env}
+      # Mode bureau : pas d'écran de connexion (outil local, publié sur 127.0.0.1 uniquement).
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    volumes:
+      - ./config/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - pgadmindata:/var/lib/pgadmin
+    ports:
+      - "127.0.0.1:${PGADMIN_HOST_PORT:-5050}:80"
+    depends_on:
+      - postgres
+    mem_limit: 256m
+
+  chromadb-admin:
+    # L'image publiée n'existe qu'en arm64 : construction depuis les sources, à un commit figé.
+    # Le Dockerfile amont produit une image de plusieurs Go (node:20 complet, dépendances de
+    # développement) : celui-ci, en deux étapes, ne garde que le nécessaire à l'exécution.
+    build:
+      context: https://github.com/flanker/chromadb-admin.git#efe867c86c78683d90b0eb74b88b351fc08f0b5f
+      dockerfile_inline: |
+        FROM node:22.23.5-slim AS build
+        ENV NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=1024
+        WORKDIR /app
+        COPY package.json package-lock.json ./
+        RUN npm ci --no-audit --no-fund
+        COPY . .
+        RUN npm run build && npm prune --omit=dev
+
+        FROM node:22.23.5-slim
+        ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+        WORKDIR /app
+        COPY --from=build /app/package.json /app/next.config.js ./
+        COPY --from=build /app/public ./public
+        COPY --from=build /app/node_modules ./node_modules
+        COPY --from=build /app/.next ./.next
+        USER node
+        EXPOSE 3001
+        CMD ["node_modules/.bin/next", "start", "-p", "3001"]
+    image: soc-copilot-chromadb-admin:efe867c
+    profiles: [tools]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CHROMADB_ADMIN_HOST_PORT:-3001}:3001"
+    depends_on:
+      - chromadb
+    mem_limit: 256m
+
+volumes:
+  pgdata:
+  chromadata:
+  pgadmindata:

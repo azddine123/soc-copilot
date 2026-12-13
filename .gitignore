@@ -1,0 +1,63 @@
+# --- Secrets : jamais dans git ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+
+# --- Données téléchargées ou générées par les scripts ---
+# (la vérité terrain et les données de démo, elles, sont versionnées)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/ground_truth.csv
+!data/processed/evtx_annotation.csv
+!data/processed/benign_candidates.csv
+!data/processed/field_inventory.csv
+data/knowledge_base/*
+!data/knowledge_base/.gitkeep
+
+# --- Éditeurs / système ---
+.idea/
+.vscode/
+.DS_Store
+*.log
+
+# Résultats des campagnes (Phase 6), régénérables par scripts/evaluation_report.py
+data/results/
+
+# Vidéo et livrables lourds (déposés à part)
+livrables/*.mp4
+
+# --- Documentation de soutenance et livrables (hors dépôt de code) ---
+docs/
+livrables/
+notebooks/
+scripts/video/
+*.mp4
+*.docx
+*.pdf
+*.pptx
+
+# --- Index, bases et caches locaux ---
+chroma/
+*.sqlite3
+*.db
+.superpowers/
+.claude/
+.mypy_cache/
+frontend/coverage/

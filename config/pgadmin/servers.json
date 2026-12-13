@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "soc-copilot",
+      "Group": "Socle",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "soc_copilot",
+      "Username": "soc",
+      "SSLMode": "prefer"
+    }
+  }
+}

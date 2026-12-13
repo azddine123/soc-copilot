@@ -1,0 +1,146 @@
+{
+  "id": "3263598b-3f79-4617-b055-7e73517c71d5",
+  "title": "Essai 5a : DCSync",
+  "origin": "ui",
+  "status": "analyzed",
+  "severity": "High",
+  "created_at": "2026-12-06T00:45:16.123802Z",
+  "updated_at": "2026-12-06T00:47:45.463193Z",
+  "events": 8465,
+  "detections": 3,
+  "case_summary": {
+    "hosts": [
+      { "name": "WORKSTATION5.theshire.local", "events": 8089 },
+      { "name": "MORDORDC.theshire.local", "events": 314 },
+      { "name": "WORKSTATION6.theshire.local", "events": 62 }
+    ],
+    "events": 8465,
+    "period": { "end": "2020-09-21T22:59:52.343Z", "start": "2020-09-21T22:58:29.698Z" },
+    "accounts": [
+      { "name": "NT AUTHORITY\\LOCAL SERVICE", "events": 160 },
+      { "name": "THESHIRE\\MORDORDC$", "events": 59 },
+      { "name": "THESHIRE\\pgustavo", "events": 21 },
+      { "name": "THESHIRE\\WORKSTATION5$", "events": 19 },
+      { "name": "NT AUTHORITY\\SYSTEM", "events": 2 }
+    ],
+    "detections": { "total": 3, "by_level": { "high": 2, "critical": 1 } },
+    "event_types": [
+      { "type": "Windows PowerShell / 800", "events": 3880 },
+      { "type": "Microsoft-Windows-PowerShell/Operational / 4103", "events": 3609 },
+      { "type": "Microsoft-Windows-Sysmon/Operational / 10", "events": 260 },
+      { "type": "Microsoft-Windows-Sysmon/Operational / 12", "events": 144 },
+      { "type": "Security / 4658", "events": 88 },
+      { "type": "Microsoft-Windows-Sysmon/Operational / 7", "events": 84 },
+      { "type": "Microsoft-Windows-Sysmon/Operational / 13", "events": 71 },
+      { "type": "Security / 5158", "events": 56 }
+    ]
+  },
+  "alert_source": "Sigma : 3 règles déclenchées",
+  "files": [
+    {
+      "filename": "empire_dcsync_dcerpc_drsuapi_DsGetNCChanges_2020-09-21185829.json",
+      "file_format": "jsonl",
+      "size_bytes": 38828677,
+      "event_count": 8465
+    }
+  ],
+  "alerts": [
+    {
+      "rule_title": "Active Directory Replication from Non Machine Account",
+      "rule_level": "critical",
+      "attack_tags": ["attack.credential-access", "attack.t1003.006"],
+      "event_refs": ["E5222", "E5223", "E5224"]
+    },
+    {
+      "rule_title": "Prefetch File Deleted",
+      "rule_level": "high",
+      "attack_tags": ["attack.stealth", "attack.t1070.004"],
+      "event_refs": ["E362", "E4199"]
+    },
+    {
+      "rule_title": "Mimikatz DC Sync",
+      "rule_level": "high",
+      "attack_tags": ["attack.credential-access", "attack.s0002", "attack.t1003.006"],
+      "event_refs": ["E5222", "E5223", "E5224"]
+    }
+  ],
+  "selected_refs": [
+    "E297",
+    "E303",
+    "E304",
+    "E310",
+    "E317",
+    "E362",
+    "E375",
+    "E4199",
+    "E4645",
+    "E5209",
+    "E5211",
+    "E5220",
+    "E5222"
+  ],
+  "reports": [
+    {
+      "id": "2ddaeef1-76a8-4e6b-bfaa-d0f55835f698",
+      "mode": "llm",
+      "status": "error",
+      "model": "openai/gpt-oss-20b",
+      "created_at": "2026-12-06T00:46:27.100927Z",
+      "from_cache": false
+    },
+    {
+      "id": "df9a0ba3-09b9-4f20-8d88-ae66717272c8",
+      "mode": "rag",
+      "status": "error",
+      "model": "openai/gpt-oss-20b",
+      "created_at": "2026-12-06T00:47:17.249337Z",
+      "from_cache": false
+    },
+    {
+      "id": "31e26fb5-8155-45f4-b621-6a7aea39a6bf",
+      "mode": "llm",
+      "status": "ok",
+      "model": "openai/gpt-oss-20b",
+      "created_at": "2026-12-06T00:47:45.463193Z",
+      "from_cache": false
+    },
+    {
+      "id": "51bdd9b4-0543-4c14-8f72-b80a557695b6",
+      "mode": "rag",
+      "status": "ok",
+      "model": "openai/gpt-oss-20b",
+      "created_at": "2026-12-06T00:48:46.052642Z",
+      "from_cache": false
+    }
+  ],
+  "messages": [
+    {
+      "role": "assistant",
+      "content": "Le 21 septembre 2020, un utilisateur légitime (THESHIRE\\pgustavo) a exécuté un script PowerShell encodé depuis WORKSTATION5, déclenchant une série d’appels système et d’accès privilégiés. Les logs indiquent un logon réseau (type 3) depuis l’adresse IP 172.18.39.5, suivi d’une élévation de privilèges via l’événement 4672. L’activité est cohérente avec une exploitation d’un compte légitime pour exécuter du code malveillant, justifiant une classification TP (True Positive).",
+      "mode": "llm",
+      "report_id": "31e26fb5-8155-45f4-b621-6a7aea39a6bf",
+      "created_at": "2026-12-06T00:47:45.463193Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Le 21 septembre 2020, l’utilisateur *THESHIRE\\pgustavo* a exécuté une série de commandes PowerShell sur *WORKSTATION5.theshire.local* pour enumerer les comptes locaux et de domaine, puis a établi une session Kerberos vers le contrôleur de domaine *MORDORDC.theshire.local*. Les logs Sysmon et PowerShell révèlent l’appel de *whoami.exe* et de *wmiprvse.exe*, indiquant une découverte d’identité et l’utilisation de WinRM/WMI. L’activité a été réalisée avec des privilèges élevés, suggérant une escalade ou un accès non autorisé. L’incident est classé comme une attaque (TP) avec un niveau de gravité critique.\n",
+      "mode": "rag",
+      "report_id": "51bdd9b4-0543-4c14-8f72-b80a557695b6",
+      "created_at": "2026-12-06T00:48:46.052642Z"
+    },
+    {
+      "role": "user",
+      "content": "Quels événements montrent une réplication d annuaire, et quel compte en est à l origine ?",
+      "mode": "rag",
+      "report_id": null,
+      "created_at": "2026-12-06T00:48:52.285853Z"
+    },
+    {
+      "role": "assistant",
+      "content": "### Événements qui indiquent une réplication d’annuaire  \n\n| Type d’événement | Description de la détection | Pourquoi il indique une réplication |\n|------------------|-----------------------------|--------------------------------------|\n| **4662** (Security) | `AccessMask = 0x100` et `Properties` contenant l’un des GUID suivants : <br>• `1131f6aa-9c07-11d1-f79f-00c04fc2dcd2` (DS‑Replication‑Get‑Changes) <br>• `1131f6ad-9c07-11d1-f79f-00c04fc2dcd2` (DS‑Replication‑Get‑Changes‑All) <br>• `89e95b76-444d-4c62-991a-0facbeda640c` (DS‑Replication‑Get‑Changes‑In‑Filter) | Ces GUID sont les droits d’accès utilisés par le **Directory Replication Service (DRS)**. Leur présence dans un événement 4662 signifie qu’une opération de réplication (ex. DCSync) a été demandée. |\n| **4929** (Security) | « Directory Service Replication » – appel RPC `DrsGetNCChanges` ou `DrsReplicaAdd` | L’événement 4929 est généré lorsqu’une requête de réplication est exécutée via le protocole DRSUAPI. |\n| **4928** (Security) | « Directory Service Replication » – création/modification d’objets `nTDSDSA` ou `server` dans la partition **Configuration** | La création ou la modification de ces objets indique l’enregistrement d’un contrôleur de domaine (potentiellement un DC‑Shadow). |\n\n> **Note** : la règle Sigma fournie ([17d619c1‑e020‑4347‑957e‑1d1207455c93]) combine le filtre `selection` (événement 4662 avec les GUID ci‑dessus) et exclut les comptes terminant par `$` ou commençant par `MSOL_`. Ainsi, tout événement 4662 qui **ne** correspond **pas** à ces filtres est considéré comme suspect.\n\n### Compte à l’origine de la réplication  \n\n- Le filtre de la règle exclut les comptes machine (`SubjectUserName|endswith: $`) et les comptes de service Microsoft (`MSOL_`).  \n- Le seul compte utilisateur présent dans le périmètre qui ne correspond pas à ces filtres est **`THESHIRE\\pgustavo`** (voir le résumé du cas : 21 événements associés à cet utilisateur).  \n\nPar conséquent, les événements de réplication (4662, 4929/4928) observés dans la fenêtre temporelle sont très probablement initiés par **`THESHIRE\\pgustavo`**.  \n\n---\n\n**Références**  \n\n- Sigma rule *Active Directory Replication from Non Machine Account* – ID `[17d619c1‑e020‑4347‑957e‑1d1207455c93]`.  \n- MITRE ATT&CK : T1003.006 (OS Credential Dumping : DCSync) et T1207 (Rogue Domain Controller).  \n\n---  \n\n**En résumé** : les événements **4662** (avec les GUID de réplication) et **4929/4928** sont les indicateurs de réplication d’annuaire, et le compte **`THESHIRE\\pgustavo`** apparaît comme l’auteur de ces actions.",
+      "mode": "rag",
+      "report_id": null,
+      "created_at": "2026-12-06T00:48:55.724895Z"
+    }
+  ]
+}

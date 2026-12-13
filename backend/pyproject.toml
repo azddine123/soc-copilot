@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soc-copilot-backend"
+version = "0.1.0"
+description = "Backend du copilote SOC (LLM + RAG) : ingestion, détection, RAG, analyse et évaluation."
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+# Une seule source de vérité pour les dépendances : requirements.txt (épinglé).
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["api*", "src*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "S", "SIM", "RUF", "ANN", "D"]
+# Docstrings facultatives pour les méthodes magiques et les __init__.
+ignore = ["D105", "D107"]
+# Typographie française autorisée dans les textes (apostrophe, tirets, signe ×).
+allowed-confusables = ["’", "–", "—", "×"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+known-first-party = ["api", "src"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "ANN"]
+"migrations/versions/**" = ["D103"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = ["integration: nécessite PostgreSQL (variable TEST_DATABASE_URL)"]

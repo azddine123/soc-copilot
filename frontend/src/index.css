@@ -1,0 +1,180 @@
+/* Styles globaux d'Argos : Tailwind, jetons de l'identité et polices servies localement. */
+
+@import "tailwindcss";
+@import "./theme/tokens.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/source-serif-4/500.css";
+@import "@fontsource/source-serif-4/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--color-link);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+}
+
+/* Réponses en Markdown des questions de suivi. */
+@layer components {
+  .argos-md > :first-child {
+    margin-top: 0;
+  }
+  .argos-md > :last-child {
+    margin-bottom: 0;
+  }
+  .argos-md h1,
+  .argos-md h2,
+  .argos-md h3,
+  .argos-md h4 {
+    margin: 1rem 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .argos-md p,
+  .argos-md ul,
+  .argos-md ol {
+    margin: 0.5rem 0;
+  }
+  .argos-md ul,
+  .argos-md ol {
+    padding-left: 1.25rem;
+  }
+  .argos-md table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+    font-size: 13px;
+  }
+  .argos-md th,
+  .argos-md td {
+    border: 1px solid var(--color-line);
+    padding: 0.35rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .argos-md th {
+    background: var(--color-chip);
+  }
+  .argos-md code {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    background: var(--color-chip);
+    padding: 0 0.25rem;
+    border-radius: 4px;
+    word-break: break-all;
+  }
+}
+
+/* Page « État du socle » (Phase 1), gardée telle quelle avec les jetons Argos. */
+@layer components {
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+  }
+  .page h1 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+  .page h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+  }
+  .muted {
+    color: var(--color-muted);
+  }
+  .panel {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .panel-error {
+    border-color: var(--color-error);
+  }
+  .banner {
+    margin: 1.5rem 0 0;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .banner-ok {
+    border: 1px solid var(--color-ok);
+    color: var(--color-ok);
+  }
+  .banner-degraded {
+    border: 1px solid var(--color-warn);
+    color: var(--color-warn);
+  }
+  .list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .list li {
+    display: grid;
+    grid-template-columns: auto 9rem 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+  }
+  .dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+  }
+  .dot-ok {
+    background: var(--color-ok);
+  }
+  .dot-warn {
+    background: var(--color-warn);
+  }
+  .dot-error {
+    background: var(--color-error);
+  }
+  .grid-dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .grid-dl dt {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+  .grid-dl dd {
+    margin: 0;
+  }
+  .page code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+}

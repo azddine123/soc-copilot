@@ -1,0 +1,290 @@
+{
+  "judgment_id": "089e918f-dae4-425c-af7a-f268861e56c6",
+  "remaining": 2,
+  "total": 2,
+  "case_text": "[RÉSUMÉ DU CAS]\n{\"events\":155,\"period\":{\"start\":\"2020-09-21T07:15:27.709Z\",\"end\":\"2020-09-21T07:17:30.606Z\"},\"hosts\":[{\"name\":\"MORDORDC.theshire.local\",\"events\":155}],\"accounts\":[{\"name\":\"THESHIRE\\\\MORDORDC$\",\"events\":72},{\"name\":\"NT AUTHORITY\\\\SYSTEM\",\"events\":1}],\"event_types\":[{\"type\":\"Security / 5156\",\"events\":33},{\"type\":\"Security / 5158\",\"events\":27},{\"type\":\"Security / 4658\",\"events\":21},{\"type\":\"Security / 4690\",\"events\":10},{\"type\":\"Security / 4656\",\"events\":10},{\"type\":\"Security / 4663\",\"events\":10},{\"type\":\"Security / 4672\",\"events\":8},{\"type\":\"Security / 4624\",\"events\":8},{\"type\":\"Security / 4627\",\"events\":8},{\"type\":\"Security / 4634\",\"events\":7},{\"type\":\"Security / 4703\",\"events\":4},{\"type\":\"Security / 4689\",\"events\":3},{\"type\":\"Security / 5145\",\"events\":2},{\"type\":\"Security / 5140\",\"events\":1},{\"type\":\"System / 7036\",\"events\":1}],\"detections\":{\"total\":0,\"by_level\":{}}}\n\n[ALERTE]\n<<<ÉVÉNEMENTS\n{\"ref\":\"E004\",\"time\":\"2020-09-21T07:15:27.711Z\",\"host\":\"MORDORDC.theshire.local\",\"channel\":\"Security\",\"event_id\":\"4672\",\"SubjectUserName\":\"MORDORDC$\",\"repeated\":\"7\"}\n{\"ref\":\"E005\",\"time\":\"2020-09-21T07:15:27.713Z\",\"host\":\"MORDORDC.theshire.local\",\"channel\":\"Security\",\"event_id\":\"4624\",\"TargetUserName\":\"MORDORDC$\",\"LogonType\":\"3\",\"IpAddress\":\"fe80::9582:39e0:356b:ef4e\",\"repeated\":\"6\"}\n{\"ref\":\"E136\",\"time\":\"2020-09-21T07:17:17.549Z\",\"host\":\"MORDORDC.theshire.local\",\"channel\":\"Security\",\"event_id\":\"4624\",\"SubjectUserName\":\"MORDORDC$\",\"TargetUserName\":\"SYSTEM\",\"LogonType\":\"5\"}\n{\"ref\":\"E145\",\"time\":\"2020-09-21T07:17:17.552Z\",\"host\":\"MORDORDC.theshire.local\",\"channel\":\"Security\",\"event_id\":\"4688\",\"CommandLine\":\"C:\\\\windows\\\\System32\\\\svchost.exe -k netsvcs -p -s NetSetupSvc\",\"SubjectUserName\":\"MORDORDC$\",\"NewProcessName\":\"C:\\\\Windows\\\\System32\\\\svchost.exe\",\"ParentProcessName\":\"C:\\\\Windows\\\\System32\\\\services.exe\"}\nÉVÉNEMENTS>>>",
+  "expected": ["(aucune)"],
+  "report_x": {
+    "ioas": [
+      {
+        "behavior": "Privileged account logon and service execution",
+        "related_ttp": "T1007"
+      },
+      {
+        "behavior": "Potential enumeration of local accounts via service host",
+        "related_ttp": "T1087.001"
+      }
+    ],
+    "iocs": {
+      "fqdn": [],
+      "ipv4": [],
+      "urls": [],
+      "file_hashes_sha256": []
+    },
+    "scope": {
+      "blast_radius": "Limited to a single host; no evidence of propagation to other systems.",
+      "affected_hosts": ["MORDORDC.theshire.local"],
+      "affected_accounts": ["THESHIRE\\MORDORDC$", "NT AUTHORITY\\SYSTEM"]
+    },
+    "triage": {
+      "verdict": "TP",
+      "priority": "P2",
+      "severity": "Medium",
+      "escalation": {
+        "reason": "Activité de découverte détectée avec privilèges élevés sur un serveur critique.",
+        "required": true
+      },
+      "confidence_score": 0.73
+    },
+    "timeline": [
+      {
+        "action": "Privileged logon (SeDebugPrivilege) granted to MORDORDC$",
+        "event_ref": "E004",
+        "timestamp": "2020-09-21T07:15:27.711Z",
+        "event_code": "4672"
+      },
+      {
+        "action": "Logon Type 3 (network) for MORDORDC$ from IPv6 address",
+        "event_ref": "E005",
+        "timestamp": "2020-09-21T07:15:27.713Z",
+        "event_code": "4624"
+      },
+      {
+        "action": "Logon Type 5 (service) for SYSTEM account",
+        "event_ref": "E136",
+        "timestamp": "2020-09-21T07:17:17.549Z",
+        "event_code": "4624"
+      },
+      {
+        "action": "Process creation of svchost.exe running NetSetupSvc",
+        "event_ref": "E145",
+        "timestamp": "2020-09-21T07:17:17.552Z",
+        "event_code": "4688"
+      }
+    ],
+    "observables": {
+      "command_lines": [
+        {
+          "value": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s NetSetupSvc",
+          "event_ref": "E145"
+        }
+      ]
+    },
+    "ttp_mapping": [
+      {
+        "tactic": "Discovery",
+        "evidence": [
+          {
+            "field": "CommandLine",
+            "value": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s NetSetupSvc",
+            "event_ref": "E145",
+            "explanation": "Execution of svchost with the NetSetupSvc service indicates enumeration of system services."
+          },
+          {
+            "field": "SubjectUserName",
+            "value": "MORDORDC$",
+            "event_ref": "E004",
+            "explanation": "Privileged token (SeDebugPrivilege) granted, typical for discovery activities."
+          },
+          {
+            "field": "TargetUserName",
+            "value": "SYSTEM",
+            "event_ref": "E136",
+            "explanation": "Service logon as SYSTEM often precedes service enumeration."
+          }
+        ],
+        "technique": "System Service Discovery",
+        "technique_id": "T1007"
+      },
+      {
+        "tactic": "Discovery",
+        "evidence": [
+          {
+            "field": "SubjectUserName",
+            "value": "MORDORDC$",
+            "event_ref": "E004",
+            "explanation": "Privileged account used, a prerequisite for local account enumeration."
+          },
+          {
+            "field": "NewProcessName",
+            "value": "C:\\Windows\\System32\\svchost.exe",
+            "event_ref": "E145",
+            "explanation": "svchost can host services that query local account information."
+          },
+          {
+            "field": "LogonType",
+            "value": "3",
+            "event_ref": "E005",
+            "explanation": "Network logon may be used to reach remote resources for account enumeration."
+          }
+        ],
+        "technique": "Account Discovery: Local Account",
+        "technique_id": "T1087.001"
+      }
+    ],
+    "response_actions": {
+      "recovery": [
+        "Restaurer les configurations de services à partir d’une sauvegarde connue.",
+        "Mettre à jour les mots de passe des comptes de service locaux."
+      ],
+      "containment": [
+        "Isoler le serveur MORDORDC.theshire.local du réseau interne.",
+        "Révoquer les privilèges administratifs temporaires accordés à MORDORDC$."
+      ],
+      "eradication": [
+        "Redémarrer le service NetSetupSvc et vérifier son intégrité.",
+        "Analyser les binaires svchost.exe et NetSetupSvc pour d’éventuelles modifications."
+      ],
+      "detection_engineering": [
+        "Créer une règle de corrélation pour détecter les créations de svchost.exe avec le paramètre -s NetSetupSvc.",
+        "Surveiller les événements 4672 associés à des comptes de machine."
+      ]
+    },
+    "attack_hypotheses": [
+      {
+        "hypothesis": "Adversary performed System Service Discovery to identify services that can be abused for privilege escalation.",
+        "likelihood": "Medium"
+      },
+      {
+        "hypothesis": "Adversary enumerated local accounts via the NetSetupSvc service as part of credential harvesting preparation.",
+        "likelihood": "Low"
+      }
+    ],
+    "executive_summary": "During a 2‑minute window on 2020‑09‑21, the host MORDORDC.theshire.local generated multiple privileged logon events (4672, 4624) followed by the creation of a svchost process executing the NetSetupSvc service (event 4688). The activity aligns with techniques for System Service Discovery (T1007) and Local Account Discovery (T1087.001). No malicious payloads or external connections were observed, but the pattern suggests an adversary probing the system for services and accounts, likely as a precursor to lateral movement."
+  },
+  "report_y": {
+    "ioas": [
+      {
+        "behavior": "Process creation of svchost.exe as NetSetupSvc",
+        "related_ttp": "T1543.003"
+      },
+      {
+        "behavior": "Computer account logon and privilege assignment",
+        "related_ttp": "T1078"
+      }
+    ],
+    "iocs": {
+      "fqdn": [],
+      "ipv4": [],
+      "urls": [],
+      "file_hashes_sha256": []
+    },
+    "scope": {
+      "blast_radius": "Local host only; no propagation observed.",
+      "affected_hosts": ["MORDORDC.theshire.local"],
+      "affected_accounts": ["THESHIRE\\MORDORDC$"]
+    },
+    "triage": {
+      "verdict": "BTP",
+      "priority": "P4",
+      "severity": "Low",
+      "escalation": {
+        "reason": "Activity corresponds to expected service start; no indicators of compromise detected.",
+        "required": false
+      },
+      "confidence_score": 0.85
+    },
+    "timeline": [
+      {
+        "action": "Account assigned special privileges (privilege assignment)",
+        "event_ref": "E004",
+        "timestamp": "2020-09-21T07:15:27.711Z",
+        "event_code": "4672"
+      },
+      {
+        "action": "Logon (network) by computer account",
+        "event_ref": "E005",
+        "timestamp": "2020-09-21T07:15:27.713Z",
+        "event_code": "4624"
+      },
+      {
+        "action": "Logon (service) for SYSTEM account",
+        "event_ref": "E136",
+        "timestamp": "2020-09-21T07:17:17.549Z",
+        "event_code": "4624"
+      },
+      {
+        "action": "Process creation of svchost.exe for NetSetupSvc",
+        "event_ref": "E145",
+        "timestamp": "2020-09-21T07:17:17.552Z",
+        "event_code": "4688"
+      }
+    ],
+    "observables": {
+      "command_lines": [
+        {
+          "value": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s NetSetupSvc",
+          "event_ref": "E145"
+        }
+      ]
+    },
+    "ttp_mapping": [
+      {
+        "tactic": "Privilege Escalation",
+        "evidence": [
+          {
+            "field": "SubjectUserName",
+            "value": "MORDORDC$",
+            "event_ref": "E004",
+            "explanation": "Computer account received special privileges, a prerequisite for creating system services."
+          },
+          {
+            "field": "NewProcessName",
+            "value": "C:\\Windows\\System32\\svchost.exe",
+            "event_ref": "E145",
+            "explanation": "svchost.exe launched as a service (NetSetupSvc) – typical for system process creation."
+          },
+          {
+            "field": "CommandLine",
+            "value": "C:\\windows\\System32\\svchost.exe -k netsvcs -p -s NetSetupSvc",
+            "event_ref": "E145",
+            "explanation": "Command line matches standard NetSetupSvc service start parameters."
+          }
+        ],
+        "technique": "Create or Modify System Process",
+        "technique_id": "T1543.003"
+      },
+      {
+        "tactic": "Credential Access",
+        "evidence": [
+          {
+            "field": "TargetUserName",
+            "value": "MORDORDC$",
+            "event_ref": "E005",
+            "explanation": "Computer account performed a logon (type 3) – normal for domain‑joined machines."
+          },
+          {
+            "field": "TargetUserName",
+            "value": "SYSTEM",
+            "event_ref": "E136",
+            "explanation": "SYSTEM account logon associated with service start; no abnormal credential use."
+          },
+          {
+            "field": "SubjectUserName",
+            "value": "MORDORDC$",
+            "event_ref": "E004",
+            "explanation": "Privilege assignment to the computer account, expected for service operations."
+          }
+        ],
+        "technique": "Valid Accounts",
+        "technique_id": "T1078"
+      }
+    ],
+    "response_actions": {
+      "recovery": ["N/A"],
+      "containment": ["No containment needed; activity is legitimate."],
+      "eradication": ["N/A"],
+      "detection_engineering": [
+        "Create a baseline alert for svchost.exe launches with NetSetupSvc parameters to detect deviations.",
+        "Whitelist legitimate NetSetupSvc service start in SIEM."
+      ]
+    },
+    "attack_hypotheses": [
+      {
+        "hypothesis": "Legitimate service start after system boot",
+        "likelihood": "High"
+      }
+    ],
+    "executive_summary": "During a 2‑minute window on 2020‑09‑21, the computer account MORDORDC$ logged on locally (event 4624) and subsequently started a svchost.exe process (event 4688) as part of the NetSetupSvc service. No evidence of malicious payloads, lateral movement, or credential dumping was observed. The activity matches normal behavior of a domain‑joined computer account initializing a system service after a reboot. Verdict is BTP (legitimate activity)."
+  }
+}

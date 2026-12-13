@@ -1,0 +1,129 @@
+# Configuration non secrète de soc-copilot.
+#
+# Les secrets (DATABASE_URL, clés d'API, sel d'anonymisation) viennent uniquement de
+# l'environnement (.env) : les écrire ici fait échouer le chargement.
+# Toute valeur peut être surchargée par une variable d'environnement, avec « __ » comme
+# séparateur (exemple : CHROMA__HOST=chromadb).
+# Le chargement échoue aussi si une règle est violée : clé inconnue, k > 5, budget de tokens
+# supérieur à la limite du fournisseur, etc.
+
+app:
+  name: soc-copilot
+  environment: development   # development | demo | evaluation
+  log_level: INFO
+  cors_origins:
+    - http://localhost:5173  # serveur de développement Vite
+    - http://localhost:8080  # frontend servi par nginx
+
+database:
+  pool_size: 5
+  echo_sql: false
+
+chroma:
+  host: localhost            # « chromadb » dans le réseau Docker (surchargé par Compose)
+  port: 8001                 # 8000 dans le réseau Docker
+  collection: soc_knowledge
+
+# Modèle d'analyse (modes A et B) et modèle de développement : cadrage § 3.3 et § 4.4.
+llm:
+  provider: groq
+  analysis_model: openai/gpt-oss-120b
+  dev_model: openai/gpt-oss-20b
+  temperature: 0.0
+  reasoning_effort: low
+  max_completion_tokens: 2700  # identique dans les deux modes (2 500 avant analysis-v3, D65)
+  timeout_seconds: 60
+  max_retries: 5
+
+embeddings:                  # cadrage § 4.5
+  provider: gemini
+  model: gemini-embedding-2
+  dimensions: 768
+  # Quota gratuit : ~1 000 textes par jour (chaque texte d'un lot compte). 800 pour
+  # l'indexation quotidienne, 200 réservés au développement (requêtes de recherche).
+  index_daily_budget: 800
+
+judge:                       # cadrage § 4.6 : autre famille que le modèle évalué
+  provider: gemini
+  model: gemini-3.8-flash
+  temperature: 0.0
+
+# Limites des offres gratuites, vérifiées le 26/11/2026.
+# Gemini : limites relevées par l'utilisateur dans AI Studio (TPD non communiqué : null).
+rate_limits:
+  openai/gpt-oss-120b: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+  openai/gpt-oss-20b: {rpm: 30, rpd: 1000, tpm: 8000, tpd: 200000}
+  gemini-embedding-2: {rpm: 100, rpd: 1000, tpm: 30000, tpd: null}
+  gemini-3.8-flash: {rpm: 5, rpd: 20, tpm: 250000, tpd: null}
+
+# Budget d'une requête d'analyse (cadrage § 3.4). La somme de ces blocs et de
+# llm.max_completion_tokens doit rester sous la limite TPM du modèle d'analyse.
+token_budget:
+  system_prompt: 1200        # system prompt + schéma JSON, identiques dans les deux modes
+  rag_context: 1750          # [CONTEXTE RAG] : top_k × (300 + 50 d'en-tête), revue I6
+  case_alert: 2200           # résumé du cas + [ALERTE]
+
+rag:
+  top_k: 5                   # 5 au plus : limite de 8 000 tokens par minute
+  max_chunks_per_doc: 2
+  chunk_max_tokens: 300
+  query_max_tokens: 1000
+
+anonymization:
+  enabled: false             # désactivée pour l'évaluation principale (décision D12)
+
+# Tarif payant de Groq, pour le « coût équivalent » (décision D35). Le coût réel est nul.
+pricing_usd_per_million:
+  openai/gpt-oss-120b: {input: 0.15, output: 0.60}
+  openai/gpt-oss-20b: {input: 0.075, output: 0.30}
+
+paths:
+  data_dir: data
+
+knowledge:
+  attack_version: "20.1"     # ATT&CK Enterprise, figée en Phase 2
+  sigma_release: r2026-07-01 # SigmaHQ, figée en Phase 2
+  # Malwares ATT&CK indexés en plus des 95 outils (plan de la Phase 3, décision du 26/11/2026).
+  attack_malware:
+    # Cités dans nos corpus (Mordor, EVTX-ATTACK-SAMPLES).
+    - S0154                  # Cobalt Strike (Mordor)
+    - S0559                  # SUNBURST (Mordor, « Solorigate »)
+    - S0367                  # Emotet (EVTX)
+    - S0414                  # BabyShark (EVTX)
+    # Très courants en post-exploitation sous Windows.
+    - S1229                  # Havoc
+    - S0013                  # PlugX
+    - S0596                  # ShadowPad
+    - S0385                  # njRAT
+    - S0650                  # QakBot
+    - S0266                  # TrickBot
+    - S0483                  # IcedID
+    - S0534                  # Bazar
+    - S1145                  # Pikabot
+    - S1111                  # DarkGate
+
+# Dépôts de données figés à un commit (reproductibilité de l'évaluation).
+sources:
+  mordor_commit: d9d40ef123d2c87d5d3df28c96bcab4f0faccc87
+  evtx_commit: 4ceed2f4706daf601c212a8f91c113dd85349a2c
+
+# Limites d'import : refus clair au-delà (fichiers trop gros, archives piégées).
+ingestion:
+  max_file_bytes: 104857600  # 100 Mo par fichier, décompressé
+  max_events: 50000          # par cas
+  zip_max_members: 50
+  zip_max_ratio: 100         # taille décompressée / taille compressée
+
+# Sélection des événements envoyés au LLM (identique dans les deux modes).
+selection:
+  max_events: 40
+  context_per_process: 3     # parents, enfants, connexions et fichiers ajoutés par processus
+  value_max_chars: 400       # au-delà, la valeur est tronquée avec un marqueur
+  min_fields: 2              # sous ce nombre de champs de la liste blanche : repli sur les autres
+  fallback_value_chars: 120  # taille maximale d'une valeur ajoutée par ce repli
+
+# Questions de suivi sur un cas déjà analysé (Phase 5a).
+followup:
+  history_exchanges: 3       # échanges précédents gardés dans le prompt
+  rag_top_k: 3               # extraits récupérés en mode B (≤ rag.top_k)
+  max_completion_tokens: 1000

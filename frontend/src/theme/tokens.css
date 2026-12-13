@@ -1,0 +1,42 @@
+/* Jetons de l'identité Argos, direction « rapport clair » (Phase 5b, décision D60).
+   Déclarés dans @theme : Tailwind en tire ses classes (bg-paper, text-ink, font-display…)
+   et les expose aussi en variables CSS (var(--color-ink)…).
+   Contrastes vérifiés : ink et muted ≥ 4,5:1 sur paper et surface ; signal ≥ 4,5:1 sur
+   surface ; signal-ink sur signal-soft ≥ 4,5:1 ; ok, warn et error ≥ 4,5:1 sur surface. */
+
+@theme {
+  /* Fonds et filets */
+  --color-paper: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-sunken: #fbfaf7;
+  --color-chip: #f1eee7;
+  --color-chip-strong: #ece8df;
+  --color-line: #e2ded5;
+  --color-line-strong: #d3cec3;
+
+  /* Texte */
+  --color-ink: #1b2433;
+  --color-muted: #5a6372;
+
+  /* Signal : mode B, sévérité haute, action principale */
+  --color-signal: #c2410c;
+  --color-signal-soft: #fdebdd;
+  --color-signal-ink: #8a2e07;
+  --color-link: #1e3a8a;
+
+  /* États */
+  --color-ok: #15803d;
+  --color-ok-soft: #e7f5ec;
+  --color-warn: #b45309;
+  --color-warn-soft: #fdf3e2;
+  --color-error: #b91c1c;
+  --color-error-soft: #fdecec;
+
+  /* Typographie */
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Formes */
+  --radius-card: 10px;
+}

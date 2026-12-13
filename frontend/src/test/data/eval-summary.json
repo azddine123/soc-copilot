@@ -1,0 +1,2100 @@
+{
+  "run": {
+    "name": "fumee-120b-20261126-2",
+    "official": false,
+    "label": "campagne de développement"
+  },
+  "counts": {
+    "llm": {
+      "done": 3
+    },
+    "rag": {
+      "done": 3
+    }
+  },
+  "by_mode": {
+    "llm": {
+      "f1_technique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "f1_technique_strict": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "f1_subtechnique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "f1_tactic": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "precision_technique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 1
+      },
+      "recall_technique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 1
+      },
+      "tolerant_precision": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 1
+      },
+      "main_detected": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "ref_valid_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "hallucination_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "fidelity": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "valid_json": {
+        "mean": 0.6666666666666666,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "filled_rate": {
+        "mean": 0.6296296296296297,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "evidence_verified": {
+        "mean": 0.9166666666666667,
+        "ci_low": 0.8333333333333334,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "ioc_verified": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 1
+      },
+      "timeline_verified": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "recall@1": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "recall@2": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "recall@3": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "recall@4": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "recall@5": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "mrr": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict_correct": {
+        "mean": 0.6666666666666666,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "prompt_tokens": {
+        "mean": 1744.6666666666667,
+        "ci_low": 0.0,
+        "ci_high": 3332.0,
+        "n": 3
+      },
+      "completion_tokens": {
+        "mean": 1040.6666666666667,
+        "ci_low": 0.0,
+        "ci_high": 1775.0,
+        "n": 3
+      },
+      "reasoning_tokens": {
+        "mean": 39.0,
+        "ci_low": 0.0,
+        "ci_high": 66.0,
+        "n": 3
+      },
+      "server_latency_ms": {
+        "mean": 2289.6666666666665,
+        "ci_low": 0.0,
+        "ci_high": 3976.0,
+        "n": 3
+      },
+      "cost_usd": {
+        "mean": 0.0008863333333333333,
+        "ci_low": 0.0,
+        "ci_high": 0.0015649999999999998,
+        "n": 3
+      }
+    },
+    "rag": {
+      "f1_technique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "f1_technique_strict": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "f1_subtechnique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "f1_tactic": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "precision_technique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "recall_technique": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "tolerant_precision": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "main_detected": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "ref_valid_rate": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "hallucination_rate": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 3
+      },
+      "fidelity": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "valid_json": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "filled_rate": {
+        "mean": 0.8888888888888888,
+        "ci_low": 0.8888888888888888,
+        "ci_high": 0.8888888888888888,
+        "n": 3
+      },
+      "evidence_verified": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "ioc_verified": {
+        "mean": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "timeline_verified": {
+        "mean": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "recall@1": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "recall@2": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "recall@3": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "recall@4": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "recall@5": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "mrr": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "verdict_correct": {
+        "mean": 0.6666666666666666,
+        "ci_low": 0.0,
+        "ci_high": 1.0,
+        "n": 3
+      },
+      "prompt_tokens": {
+        "mean": 2970.6666666666665,
+        "ci_low": 2440.0,
+        "ci_high": 3949.0,
+        "n": 3
+      },
+      "completion_tokens": {
+        "mean": 1997.0,
+        "ci_low": 1640.0,
+        "ci_high": 2276.0,
+        "n": 3
+      },
+      "reasoning_tokens": {
+        "mean": 131.33333333333334,
+        "ci_low": 86.0,
+        "ci_high": 156.0,
+        "n": 3
+      },
+      "server_latency_ms": {
+        "mean": 4372.333333333333,
+        "ci_low": 3502.0,
+        "ci_high": 5116.0,
+        "n": 3
+      },
+      "cost_usd": {
+        "mean": 0.0016436666666666665,
+        "ci_low": 0.0013499999999999999,
+        "ci_high": 0.001837,
+        "n": 3
+      }
+    }
+  },
+  "micro": {
+    "llm": {
+      "technique": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "technique_strict": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "subtechnique": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "tactic": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      }
+    },
+    "rag": {
+      "technique": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 2,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "technique_strict": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 2,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "subtechnique": {
+        "tp": 0,
+        "fp": 6,
+        "fn": 2,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      },
+      "tactic": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "p": 0.0,
+        "r": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "tests": {
+    "main_detected": {
+      "a_only": 0,
+      "b_only": 0,
+      "p_value": 1.0,
+      "pairs": 2
+    },
+    "verdict_correct": {
+      "a_only": 1,
+      "b_only": 1,
+      "p_value": 1.0,
+      "pairs": 3
+    },
+    "f1_technique": {
+      "n": 0,
+      "median_difference": 0.0,
+      "statistic": null,
+      "p_value": null
+    },
+    "f1_tactic": {
+      "n": 0,
+      "median_difference": 0.0,
+      "statistic": null,
+      "p_value": null
+    },
+    "evidence_verified": {
+      "n": 1,
+      "median_difference": 0.08333333333333331,
+      "statistic": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "confusion": {
+    "llm": {
+      "TP": {
+        "invalide": 1,
+        "TP": 1
+      },
+      "benign": {
+        "BTP": 1
+      }
+    },
+    "rag": {
+      "TP": {
+        "TP": 2
+      },
+      "benign": {
+        "TP": 1
+      }
+    }
+  },
+  "by_corpus": {
+    "benign": {
+      "llm": {
+        "f1_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "f1_technique_strict": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "f1_subtechnique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "f1_tactic": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "precision_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "tolerant_precision": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "main_detected": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "fidelity": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "valid_json": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "filled_rate": {
+          "mean": 0.8888888888888888,
+          "ci_low": 0.8888888888888888,
+          "ci_high": 0.8888888888888888,
+          "n": 1
+        },
+        "evidence_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "ioc_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "recall@1": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@2": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@3": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@4": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@5": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "mrr": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "verdict_correct": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "prompt_tokens": {
+          "mean": 1902.0,
+          "ci_low": 1902.0,
+          "ci_high": 1902.0,
+          "n": 1
+        },
+        "completion_tokens": {
+          "mean": 1347.0,
+          "ci_low": 1347.0,
+          "ci_high": 1347.0,
+          "n": 1
+        },
+        "reasoning_tokens": {
+          "mean": 51.0,
+          "ci_low": 51.0,
+          "ci_high": 51.0,
+          "n": 1
+        },
+        "server_latency_ms": {
+          "mean": 2893.0,
+          "ci_low": 2893.0,
+          "ci_high": 2893.0,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.001094,
+          "ci_low": 0.001094,
+          "ci_high": 0.001094,
+          "n": 1
+        }
+      },
+      "rag": {
+        "f1_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "f1_technique_strict": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "f1_subtechnique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "f1_tactic": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "precision_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "tolerant_precision": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "main_detected": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "fidelity": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "valid_json": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "filled_rate": {
+          "mean": 0.8888888888888888,
+          "ci_low": 0.8888888888888888,
+          "ci_high": 0.8888888888888888,
+          "n": 1
+        },
+        "evidence_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "ioc_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "recall@1": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@2": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@3": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@4": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@5": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "mrr": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "verdict_correct": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "prompt_tokens": {
+          "mean": 2440.0,
+          "ci_low": 2440.0,
+          "ci_high": 2440.0,
+          "n": 1
+        },
+        "completion_tokens": {
+          "mean": 1640.0,
+          "ci_low": 1640.0,
+          "ci_high": 1640.0,
+          "n": 1
+        },
+        "reasoning_tokens": {
+          "mean": 152.0,
+          "ci_low": 152.0,
+          "ci_high": 152.0,
+          "n": 1
+        },
+        "server_latency_ms": {
+          "mean": 3502.0,
+          "ci_low": 3502.0,
+          "ci_high": 3502.0,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.00135,
+          "ci_low": 0.00135,
+          "ci_high": 0.00135,
+          "n": 1
+        }
+      }
+    },
+    "evtx": {
+      "llm": {
+        "f1_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_technique_strict": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_subtechnique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_tactic": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "precision_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall_technique": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "tolerant_precision": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "main_detected": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "ref_valid_rate": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "hallucination_rate": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "fidelity": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "valid_json": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "filled_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "evidence_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "ioc_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "timeline_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@1": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@2": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@3": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@4": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@5": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "mrr": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "verdict_correct": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "prompt_tokens": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "completion_tokens": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "reasoning_tokens": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "server_latency_ms": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        }
+      },
+      "rag": {
+        "f1_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_technique_strict": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_subtechnique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_tactic": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "precision_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "tolerant_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "main_detected": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "fidelity": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "valid_json": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "filled_rate": {
+          "mean": 0.8888888888888888,
+          "ci_low": 0.8888888888888888,
+          "ci_high": 0.8888888888888888,
+          "n": 1
+        },
+        "evidence_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "ioc_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "recall@1": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@2": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@3": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@4": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@5": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "mrr": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "verdict_correct": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "prompt_tokens": {
+          "mean": 2523.0,
+          "ci_low": 2523.0,
+          "ci_high": 2523.0,
+          "n": 1
+        },
+        "completion_tokens": {
+          "mean": 2276.0,
+          "ci_low": 2276.0,
+          "ci_high": 2276.0,
+          "n": 1
+        },
+        "reasoning_tokens": {
+          "mean": 156.0,
+          "ci_low": 156.0,
+          "ci_high": 156.0,
+          "n": 1
+        },
+        "server_latency_ms": {
+          "mean": 5116.0,
+          "ci_low": 5116.0,
+          "ci_high": 5116.0,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.001744,
+          "ci_low": 0.001744,
+          "ci_high": 0.001744,
+          "n": 1
+        }
+      }
+    },
+    "mordor": {
+      "llm": {
+        "f1_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_technique_strict": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_subtechnique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_tactic": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "precision_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "tolerant_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "main_detected": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "fidelity": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "valid_json": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "filled_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "evidence_verified": {
+          "mean": 0.8333333333333334,
+          "ci_low": 0.8333333333333334,
+          "ci_high": 0.8333333333333334,
+          "n": 1
+        },
+        "ioc_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "recall@1": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@2": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@3": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@4": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@5": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "mrr": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "verdict_correct": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "prompt_tokens": {
+          "mean": 3332.0,
+          "ci_low": 3332.0,
+          "ci_high": 3332.0,
+          "n": 1
+        },
+        "completion_tokens": {
+          "mean": 1775.0,
+          "ci_low": 1775.0,
+          "ci_high": 1775.0,
+          "n": 1
+        },
+        "reasoning_tokens": {
+          "mean": 66.0,
+          "ci_low": 66.0,
+          "ci_high": 66.0,
+          "n": 1
+        },
+        "server_latency_ms": {
+          "mean": 3976.0,
+          "ci_low": 3976.0,
+          "ci_high": 3976.0,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.001565,
+          "ci_low": 0.001565,
+          "ci_high": 0.001565,
+          "n": 1
+        }
+      },
+      "rag": {
+        "f1_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_technique_strict": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_subtechnique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "f1_tactic": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "precision_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "tolerant_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "main_detected": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "fidelity": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "valid_json": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "filled_rate": {
+          "mean": 0.8888888888888888,
+          "ci_low": 0.8888888888888888,
+          "ci_high": 0.8888888888888888,
+          "n": 1
+        },
+        "evidence_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "ioc_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "recall@1": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@2": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@3": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@4": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall@5": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "mrr": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "verdict_correct": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "prompt_tokens": {
+          "mean": 3949.0,
+          "ci_low": 3949.0,
+          "ci_high": 3949.0,
+          "n": 1
+        },
+        "completion_tokens": {
+          "mean": 2075.0,
+          "ci_low": 2075.0,
+          "ci_high": 2075.0,
+          "n": 1
+        },
+        "reasoning_tokens": {
+          "mean": 86.0,
+          "ci_low": 86.0,
+          "ci_high": 86.0,
+          "n": 1
+        },
+        "server_latency_ms": {
+          "mean": 4499.0,
+          "ci_low": 4499.0,
+          "ci_high": 4499.0,
+          "n": 1
+        },
+        "cost_usd": {
+          "mean": 0.001837,
+          "ci_low": 0.001837,
+          "ci_high": 0.001837,
+          "n": 1
+        }
+      }
+    }
+  },
+  "without_artifacts": {
+    "cases": 3,
+    "excluded": [],
+    "by_mode": {
+      "llm": {
+        "f1_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "f1_technique_strict": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "f1_subtechnique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "f1_tactic": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "precision_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "recall_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "tolerant_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "main_detected": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 2
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "fidelity": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "valid_json": {
+          "mean": 0.6666666666666666,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "filled_rate": {
+          "mean": 0.6296296296296297,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "evidence_verified": {
+          "mean": 0.9166666666666667,
+          "ci_low": 0.8333333333333334,
+          "ci_high": 1.0,
+          "n": 2
+        },
+        "ioc_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 2
+        },
+        "recall@1": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@2": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@3": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@4": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "recall@5": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "mrr": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "verdict_correct": {
+          "mean": 0.6666666666666666,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "prompt_tokens": {
+          "mean": 1744.6666666666667,
+          "ci_low": 0.0,
+          "ci_high": 3332.0,
+          "n": 3
+        },
+        "completion_tokens": {
+          "mean": 1040.6666666666667,
+          "ci_low": 0.0,
+          "ci_high": 1775.0,
+          "n": 3
+        },
+        "reasoning_tokens": {
+          "mean": 39.0,
+          "ci_low": 0.0,
+          "ci_high": 66.0,
+          "n": 3
+        },
+        "server_latency_ms": {
+          "mean": 2289.6666666666665,
+          "ci_low": 0.0,
+          "ci_high": 3976.0,
+          "n": 3
+        },
+        "cost_usd": {
+          "mean": 0.0008863333333333333,
+          "ci_low": 0.0,
+          "ci_high": 0.0015649999999999998,
+          "n": 3
+        }
+      },
+      "rag": {
+        "f1_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "f1_technique_strict": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "f1_subtechnique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "f1_tactic": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "precision_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "recall_technique": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "tolerant_precision": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "main_detected": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "ref_valid_rate": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "hallucination_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 3
+        },
+        "fidelity": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "valid_json": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "filled_rate": {
+          "mean": 0.8888888888888888,
+          "ci_low": 0.8888888888888888,
+          "ci_high": 0.8888888888888888,
+          "n": 3
+        },
+        "evidence_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "ioc_verified": {
+          "mean": null,
+          "ci_low": null,
+          "ci_high": null,
+          "n": 0
+        },
+        "timeline_verified": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "recall@1": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "recall@2": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "recall@3": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "recall@4": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "recall@5": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "mrr": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 2
+        },
+        "verdict_correct": {
+          "mean": 0.6666666666666666,
+          "ci_low": 0.0,
+          "ci_high": 1.0,
+          "n": 3
+        },
+        "prompt_tokens": {
+          "mean": 2970.6666666666665,
+          "ci_low": 2440.0,
+          "ci_high": 3949.0,
+          "n": 3
+        },
+        "completion_tokens": {
+          "mean": 1997.0,
+          "ci_low": 1640.0,
+          "ci_high": 2276.0,
+          "n": 3
+        },
+        "reasoning_tokens": {
+          "mean": 131.33333333333334,
+          "ci_low": 86.0,
+          "ci_high": 156.0,
+          "n": 3
+        },
+        "server_latency_ms": {
+          "mean": 4372.333333333333,
+          "ci_low": 3502.0,
+          "ci_high": 5116.0,
+          "n": 3
+        },
+        "cost_usd": {
+          "mean": 0.0016436666666666665,
+          "ci_low": 0.0013499999999999999,
+          "ci_high": 0.001837,
+          "n": 3
+        }
+      }
+    },
+    "tests": {
+      "main_detected": {
+        "a_only": 0,
+        "b_only": 0,
+        "p_value": 1.0,
+        "pairs": 2
+      },
+      "verdict_correct": {
+        "a_only": 1,
+        "b_only": 1,
+        "p_value": 1.0,
+        "pairs": 3
+      },
+      "f1_technique": {
+        "n": 0,
+        "median_difference": 0.0,
+        "statistic": null,
+        "p_value": null
+      },
+      "f1_tactic": {
+        "n": 0,
+        "median_difference": 0.0,
+        "statistic": null,
+        "p_value": null
+      },
+      "evidence_verified": {
+        "n": 1,
+        "median_difference": 0.08333333333333331,
+        "statistic": 0.0,
+        "p_value": 1.0
+      }
+    }
+  },
+  "variance": {
+    "llm": {
+      "cases": 0,
+      "f1_technique_std": null
+    },
+    "rag": {
+      "cases": 0,
+      "f1_technique_std": null
+    }
+  },
+  "gallery": {
+    "corrections": [
+      {
+        "source_ref": "Command and Control/bits_openvpn.evtx",
+        "reason": "verdict",
+        "llm": 0.0,
+        "rag": 1.0
+      }
+    ],
+    "regressions": [
+      {
+        "source_ref": "SDWIN-190319024742/MORDORDC.theshire.local/2020-09-21T07:15:00+00:00",
+        "reason": "verdict",
+        "llm": 1.0,
+        "rag": 0.0
+      }
+    ]
+  },
+  "judge": {
+    "pairs": 1,
+    "ties": 0,
+    "sign_test": {
+      "wins": 0,
+      "losses": 1,
+      "win_rate": 0.0,
+      "p_value": 1.0
+    },
+    "criteria": {
+      "summary": {
+        "llm_mean": 3.0,
+        "rag_mean": 2.0,
+        "n": 1,
+        "median_difference": -1.0,
+        "statistic": 0.0,
+        "p_value": 1.0
+      },
+      "hypotheses": {
+        "llm_mean": 3.0,
+        "rag_mean": 2.0,
+        "n": 1,
+        "median_difference": -1.0,
+        "statistic": 0.0,
+        "p_value": 1.0
+      },
+      "recommendations": {
+        "llm_mean": 4.0,
+        "rag_mean": 3.0,
+        "n": 1,
+        "median_difference": -1.0,
+        "statistic": 0.0,
+        "p_value": 1.0
+      }
+    },
+    "position_consistency": {
+      "pairs": 0,
+      "consistent": 0,
+      "rate": null
+    },
+    "calibration": {
+      "pairs": 0,
+      "weighted_kappa": null,
+      "preference_agreement": null
+    }
+  },
+  "metrics": [
+    {
+      "key": "f1_technique",
+      "label": "F1 technique (remappé)",
+      "higher_is_better": true
+    },
+    {
+      "key": "f1_technique_strict",
+      "label": "F1 technique (strict)",
+      "higher_is_better": true
+    },
+    {
+      "key": "f1_subtechnique",
+      "label": "F1 sous-technique",
+      "higher_is_better": true
+    },
+    {
+      "key": "f1_tactic",
+      "label": "F1 tactique",
+      "higher_is_better": true
+    },
+    {
+      "key": "precision_technique",
+      "label": "Précision technique",
+      "higher_is_better": true
+    },
+    {
+      "key": "recall_technique",
+      "label": "Rappel technique",
+      "higher_is_better": true
+    },
+    {
+      "key": "tolerant_precision",
+      "label": "Précision tolérante",
+      "higher_is_better": true
+    },
+    {
+      "key": "main_detected",
+      "label": "Technique principale détectée",
+      "higher_is_better": true
+    },
+    {
+      "key": "ref_valid_rate",
+      "label": "Références valides",
+      "higher_is_better": true
+    },
+    {
+      "key": "hallucination_rate",
+      "label": "Références hallucinées",
+      "higher_is_better": false
+    },
+    {
+      "key": "fidelity",
+      "label": "Fidélité au contexte",
+      "higher_is_better": true
+    },
+    {
+      "key": "valid_json",
+      "label": "JSON valide",
+      "higher_is_better": true
+    },
+    {
+      "key": "filled_rate",
+      "label": "Sections remplies",
+      "higher_is_better": true
+    },
+    {
+      "key": "evidence_verified",
+      "label": "Preuves vérifiées",
+      "higher_is_better": true
+    },
+    {
+      "key": "ioc_verified",
+      "label": "IoC vérifiés",
+      "higher_is_better": true
+    },
+    {
+      "key": "timeline_verified",
+      "label": "Timeline vérifiée",
+      "higher_is_better": true
+    },
+    {
+      "key": "recall@1",
+      "label": "Recall@1",
+      "higher_is_better": true
+    },
+    {
+      "key": "recall@2",
+      "label": "Recall@2",
+      "higher_is_better": true
+    },
+    {
+      "key": "recall@3",
+      "label": "Recall@3",
+      "higher_is_better": true
+    },
+    {
+      "key": "recall@4",
+      "label": "Recall@4",
+      "higher_is_better": true
+    },
+    {
+      "key": "recall@5",
+      "label": "Recall@5",
+      "higher_is_better": true
+    },
+    {
+      "key": "mrr",
+      "label": "MRR",
+      "higher_is_better": true
+    },
+    {
+      "key": "verdict_correct",
+      "label": "Verdict correct",
+      "higher_is_better": true
+    },
+    {
+      "key": "prompt_tokens",
+      "label": "Tokens d'entrée",
+      "higher_is_better": false
+    },
+    {
+      "key": "completion_tokens",
+      "label": "Tokens de sortie",
+      "higher_is_better": false
+    },
+    {
+      "key": "reasoning_tokens",
+      "label": "Tokens de raisonnement",
+      "higher_is_better": false
+    },
+    {
+      "key": "server_latency_ms",
+      "label": "Latence Groq (ms)",
+      "higher_is_better": false
+    },
+    {
+      "key": "cost_usd",
+      "label": "Coût équivalent (USD)",
+      "higher_is_better": false
+    }
+  ]
+}

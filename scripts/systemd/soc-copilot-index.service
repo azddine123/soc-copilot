@@ -1,0 +1,7 @@
+[Unit]
+Description=soc-copilot : indexation quotidienne de la base de connaissances
+
+[Service]
+Type=oneshot
+ExecStart=@ROOT@/scripts/daily_index.sh
+Nice=10

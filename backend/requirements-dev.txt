@@ -1,0 +1,16 @@
+# Outils de développement : tests, lint et formatage.
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.6
+black==26.10.1
+# Conversion des règles Sigma en SQL (scripts de préparation et tests ; pas au runtime).
+pySigma==2.1.2
+pySigma-backend-sqlite==2.2.0
+pySigma-pipeline-sysmon==3.0.0
+pySigma-pipeline-windows==3.0.0
+httpx2==2.16.2  # client de test de Starlette (remplace httpx pour TestClient)
+# Base de connaissances (scripts de préparation ; pas au runtime).
+pypdf==7.1.1  # extraction du texte des playbooks CISA
+umap-learn==0.6.0  # projection 2D de la base (page « Base de connaissances »)
+# Graphiques PNG du rapport de PFE (scripts/export_figures.py ; pas au runtime).
+matplotlib==3.11.2

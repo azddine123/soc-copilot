@@ -1,0 +1,15 @@
+{
+  "title": "Démo : soirée du 21/09/2020, domaine theshire.local",
+  "story": "Trois enregistrements Empire de la même soirée dans le lab Mordor « Shire » : un compte privilégié réplique les secrets du domaine (DCSync), énumère les administrateurs locaux, puis se déplace vers un poste par un service distant qui charge une DLL.",
+  "files": [
+    "empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip",
+    "empire_shell_net_localgroup_administrators.zip",
+    "empire_shell_dcerpc_smb_service_dll_hijack.zip"
+  ],
+  "questions": [
+    {
+      "mode": "rag",
+      "question": "Quels comptes faut-il désactiver ou réinitialiser en priorité, et dans quel ordre ?"
+    }
+  ]
+}

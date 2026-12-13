@@ -1,0 +1,72 @@
+[
+  {
+    "id": "fea64121-4634-4aaa-b2dd-0d520468d5cb",
+    "name": "fumee-120b-20261126-2",
+    "official": false,
+    "label": "campagne de développement",
+    "status": "completed",
+    "created_at": "2026-11-26T21:57:58.758034+00:00",
+    "counts": {
+      "pending": 0,
+      "done": 6,
+      "failed": 0
+    },
+    "judgments_done": 1
+  },
+  {
+    "id": "4d7030bc-2fd4-4b8f-aad4-d4e67875e21c",
+    "name": "fumee-120b-20261126",
+    "official": false,
+    "label": "campagne de développement",
+    "status": "completed",
+    "created_at": "2026-11-26T21:26:22.332717+00:00",
+    "counts": {
+      "pending": 0,
+      "done": 5,
+      "failed": 1
+    },
+    "judgments_done": 0
+  },
+  {
+    "id": "e2f2166f-cba3-46de-9c9d-b3cfbaf1d751",
+    "name": "dev-20261126-c",
+    "official": false,
+    "label": "campagne de développement",
+    "status": "completed",
+    "created_at": "2026-11-26T15:03:48.205321+00:00",
+    "counts": {
+      "pending": 0,
+      "done": 4,
+      "failed": 0
+    },
+    "judgments_done": 0
+  },
+  {
+    "id": "ae0ec930-cbe6-4cb1-b66e-0d137151e649",
+    "name": "dev-20261126-b",
+    "official": false,
+    "label": "campagne de développement",
+    "status": "completed",
+    "created_at": "2026-11-26T12:14:40.647311+00:00",
+    "counts": {
+      "pending": 0,
+      "done": 4,
+      "failed": 0
+    },
+    "judgments_done": 0
+  },
+  {
+    "id": "19cfb149-904d-4c28-b25f-c4d869f5f69a",
+    "name": "dev-20261126",
+    "official": false,
+    "label": "campagne de développement",
+    "status": "running",
+    "created_at": "2026-11-26T12:10:37.930190+00:00",
+    "counts": {
+      "pending": 2,
+      "done": 0,
+      "failed": 2
+    },
+    "judgments_done": 0
+  }
+]

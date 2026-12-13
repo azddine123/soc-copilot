@@ -1,0 +1,17 @@
+# Dépendances d'exécution du backend, épinglées (versions vérifiées le 26/11/2026).
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+PyYAML==6.0.4
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+alembic==1.20.1
+httpx==0.28.1
+evtx==0.15.0
+tiktoken==0.14.0
+chromadb-client==1.5.9  # client HTTP seul, aligné sur le serveur 1.5.9 (Compose)
+tenacity==9.2.1  # relances des appels d’embeddings (429, erreurs réseau)
+python-multipart==0.0.34  # envoi de fichiers (multipart/form-data) pour l’import des cas
+numpy==2.5.5  # statistiques de l'évaluation (Phase 6)
+scipy==1.18.1  # McNemar, Wilcoxon, test du signe, kappa (Phase 6)
